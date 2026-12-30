@@ -76,12 +76,36 @@
 
         </div>
 
-        <button
-            onclick="logout()"
-            class="dark"
-        >
-            Sair
-        </button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+
+            <button
+                onclick="exportarBackup()"
+                class="blue"
+            >
+                Exportar Backup
+            </button>
+
+            <label
+                class="dark"
+                style="padding:12px 16px;border-radius:14px;font-weight:600;color:white;cursor:pointer;"
+            >
+                Importar Backup
+                <input
+                    type="file"
+                    accept="application/json"
+                    onchange="importarBackup(event)"
+                    style="display:none;"
+                >
+            </label>
+
+            <button
+                onclick="logout()"
+                class="dark"
+            >
+                Sair
+            </button>
+
+        </div>
 
     </div>
 

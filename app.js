@@ -1294,18 +1294,37 @@ function pdf(id){
 
 function exportarBackup(){
 
+    let ultimoOS =
+    parseInt(
+        localStorage.getItem(
+            "ultimoOS"
+        ) || 0,
+        10
+    ) || 0
+
+    let pacote = {
+
+        sistema: "Major Eletrônica",
+
+        versaoBackup: 1,
+
+        exportadoEm:
+        new Date().toISOString(),
+
+        ultimoOS: ultimoOS,
+
+        ordens: ordens
+
+    }
+
     let dados =
-
     "data:text/json;charset=utf-8," +
-
     encodeURIComponent(
-
         JSON.stringify(
-            ordens,
+            pacote,
             null,
             2
         )
-
     )
 
     let a =
@@ -1314,27 +1333,126 @@ function exportarBackup(){
     a.href = dados
 
     a.download =
-
     "backup-major-eletronica.json"
 
     a.click()
 
 }
 
-// =====================================
-// PWA
-// =====================================
+function importarBackup(event){
 
-if(
-    "serviceWorker"
-    in navigator
-){
+    let file =
+    event.target.files &&
+    event.target.files[0]
 
-    navigator
-    .serviceWorker
-    .register(
-        "service-worker.js"
-    )
+    if(!file) return
+
+    let reader = new FileReader()
+
+    reader.onload = function(){
+
+        try{
+
+            let bruto =
+            JSON.parse(reader.result)
+
+            let listaImportada = []
+            let ultimoImportado = 0
+
+            if(Array.isArray(bruto)){
+
+                listaImportada = bruto
+
+            }else if(
+                bruto &&
+                Array.isArray(bruto.ordens)
+            ){
+
+                listaImportada = bruto.ordens
+                ultimoImportado =
+                parseInt(
+                    bruto.ultimoOS || 0,
+                    10
+                ) || 0
+
+            }else{
+
+                alert(
+                "Arquivo de backup inválido."
+                )
+
+                return
+
+            }
+
+            ordens = listaImportada.map(
+                (o, i) => ({
+
+                    ...o,
+
+                    id:
+                    o.id != null
+                    ? o.id
+                    : Date.now() + i,
+
+                    numeroOS:
+                    String(
+                        o.numeroOS || ""
+                    ).padStart(6, "0"),
+
+                    arquivado:
+                    Boolean(o.arquivado)
+
+                })
+            )
+
+            let maiorNumero = ordens.reduce(
+                (maior, o) => {
+
+                    let n = parseInt(
+                        String(
+                            o.numeroOS || "0"
+                        ).replace(/\D/g, ""),
+                        10
+                    )
+
+                    return Number.isFinite(n) &&
+                    n > maior
+                    ? n
+                    : maior
+
+                },
+                ultimoImportado
+            )
+
+            localStorage.setItem(
+                "ultimoOS",
+                String(maiorNumero)
+            )
+
+            salvarLocal()
+            atualizarStats()
+            render(ordens)
+
+            alert(
+            "Backup importado com sucesso! Todas as OS e números originais foram restaurados."
+            )
+
+        }catch(e){
+
+            alert(
+            "Erro ao ler o arquivo de backup."
+            )
+
+        }finally{
+
+            event.target.value = ""
+
+        }
+
+    }
+
+    reader.readAsText(file, "utf-8")
 
 }
 
