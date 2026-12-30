@@ -76,7 +76,7 @@
 
         </div>
 
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <div class="header-actions">
 
             <button
                 onclick="exportarBackup()"
@@ -85,16 +85,13 @@
                 Exportar Backup
             </button>
 
-            <label
-                class="dark"
-                style="padding:12px 16px;border-radius:14px;font-weight:600;color:white;cursor:pointer;"
-            >
+            <label class="dark backup-label">
                 Importar Backup
                 <input
                     type="file"
                     accept="application/json"
                     onchange="importarBackup(event)"
-                    style="display:none;"
+                    class="backup-input"
                 >
             </label>
 
@@ -182,8 +179,6 @@
                 <option value="orcamento">
                     📋 Entrada para Orçamento
                 </option>
-
-               
 
             </select>
 
@@ -331,17 +326,17 @@
 
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
 
-    <h3>📚 Histórico Geral</h3>
+                        <h3>📚 Histórico Geral</h3>
 
-    <button
-        class="blue"
-        onclick="toggleHistorico()">
+                        <button
+                            class="blue"
+                            onclick="toggleHistorico()">
 
-        Mostrar/Ocultar
+                            Mostrar/Ocultar
 
-    </button>
+                        </button>
 
-</div>
+                    </div>
 
                 </div>
 
